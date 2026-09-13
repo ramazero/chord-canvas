@@ -1,6 +1,8 @@
 import { useRef } from 'react';
+import { AudioConsole } from './components/AudioConsole';
 import { ChordDeck } from './components/ChordDeck';
 import { PerformanceView } from './components/PerformanceView';
+import { StatusBanner } from './components/StatusBanner';
 import { usePerformanceSession } from './session/usePerformanceSession';
 
 export default function App() {
@@ -13,6 +15,11 @@ export default function App() {
     } else if (videoRef.current) {
       await session.start(videoRef.current);
     }
+  };
+
+  const retry = async () => {
+    await session.stop();
+    if (videoRef.current) await session.start(videoRef.current);
   };
 
   return (
@@ -46,6 +53,8 @@ export default function App() {
         </div>
       </section>
 
+      <StatusBanner error={session.error} onRetry={retry} />
+
       <div className="performance-grid" id="stage">
         <PerformanceView
           videoRef={videoRef}
@@ -55,6 +64,29 @@ export default function App() {
         />
         <ChordDeck chords={session.chords} active={session.activeByHand} />
       </div>
+
+      <AudioConsole
+        status={session.status}
+        microphone={session.capabilities.microphone}
+        keyName={session.keyName}
+        chordVolume={session.chordVolume}
+        correctionStrength={session.correctionStrength}
+        mix={session.mix}
+        monitoring={session.monitoring}
+        pitch={session.pitch}
+        onKeyChange={session.setKeyName}
+        onChordVolumeChange={session.setChordVolume}
+        onCorrectionStrengthChange={session.setCorrectionStrength}
+        onMixChange={session.setMix}
+        onMonitorChange={session.setMonitoring}
+        onConfirmHeadphones={session.confirmHeadphones}
+      />
+
+      <footer className="app-footer">
+        <span>LOCAL SIGNAL PATH</span>
+        <p>Camera → gestures → chords &nbsp;·&nbsp; Microphone → pitch → gentle correction</p>
+        <span>HEADPHONES RECOMMENDED</span>
+      </footer>
     </main>
   );
 }
