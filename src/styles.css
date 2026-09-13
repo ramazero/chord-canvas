@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  color: #f4f1e8;
+  background: #090a0f;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-synthesis: none;
+  --ink: #f4f1e8;
+  --muted: #9b9ba4;
+  --line: rgba(255, 255, 255, 0.12);
+  --panel: rgba(20, 21, 28, 0.94);
+  --left: #ff9d6c;
+  --left-deep: #ff625f;
+  --right: #55d9da;
+  --right-deep: #8d79ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255, 98, 95, 0.09), transparent 28rem),
+    radial-gradient(circle at 88% 14%, rgba(85, 217, 218, 0.08), transparent 28rem),
+    #090a0f;
+}
+
+button, select, input { font: inherit; }
+
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--right);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  width: min(1440px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 72px);
+}
+
+.hero { max-width: 860px; padding-top: min(14vh, 120px); }
+
+.eyebrow {
+  margin: 0 0 20px;
+  color: var(--right);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.15em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.93;
+  letter-spacing: -0.065em;
+}
+
+h1 span { display: block; color: var(--muted); }
+
+.privacy { margin: 34px 0 24px; color: var(--muted); }
+
+.start-button {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  color: #090a0f;
+  background: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.start-button:hover { transform: translateY(-2px); background: white; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
